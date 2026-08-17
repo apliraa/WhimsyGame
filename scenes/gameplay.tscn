@@ -166,11 +166,11 @@ position = Vector2(320, 180)
 visible = false
 position = Vector2(320, 180)
 
-[node name="CloudTarget" parent="FormTargets" unique_id=2037365095 instance=ExtResource("18_cloud")]
+[node name="DuckTarget" parent="FormTargets" unique_id=2048141997 instance=ExtResource("19_duck")]
 visible = false
 position = Vector2(320, 180)
 
-[node name="DuckTarget" parent="FormTargets" unique_id=2048141997 instance=ExtResource("19_duck")]
+[node name="CloudTarget" parent="FormTargets" unique_id=2037365095 instance=ExtResource("18_cloud")]
 visible = false
 position = Vector2(320, 180)
 
@@ -217,7 +217,7 @@ position = Vector2(640, 360)
 [node name="PhaseController" type="Node" parent="." unique_id=1301799153 node_paths=PackedStringArray("timeCycle")]
 script = ExtResource("14_phase")
 GameWinScene = ExtResource("16_t4x03")
-timeCycle = NodePath("../Shader/ColorRect")
+timeCycle = NodePath("../DayShader/ColorRect")
 
 [node name="MouseController" type="Node" parent="." unique_id=1804720275]
 script = ExtResource("21_mouse")
