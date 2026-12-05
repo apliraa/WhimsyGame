@@ -133,6 +133,17 @@ public partial class Leaf : Sprite2D
 		KeepInsideViewport();
 	}
 
+	public void RotateWithMouseRight(double delta)
+	{
+		if (!mouseControlled)
+		{
+			return;
+		}
+
+		Rotation -= MouseRotationSpeed * (float)delta;
+	}
+
+
 	public void RotateWithMouse(double delta)
 	{
 		if (!mouseControlled)

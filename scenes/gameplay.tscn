@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" path="res://scenes/outside_trigger_wide.tscn" id="20_outside"]
 [ext_resource type="Script" uid="uid://sewh0o0v2nqo" path="res://scripts/MouseController.cs" id="21_mouse"]
 [ext_resource type="Shader" uid="uid://bm3u1nfb4wwfw" path="res://shaders/cloudShader.gdshader" id="22_cloud_shader"]
+[ext_resource type="Texture2D" uid="uid://drmjocy8cnmbl" path="res://assets/sprites/Menu/Mouse-Spritesheet.png" id="24_cuhxg"]
+[ext_resource type="Script" uid="uid://crah5b1fw1a0x" path="res://scripts/animated_sprite_2d.gd" id="25_vrqbj"]
 
 [sub_resource type="Gradient" id="Gradient_25e7j"]
 offsets = PackedFloat32Array(0, 0.28723404, 0.44680852, 0.61702126, 1)
@@ -40,33 +42,62 @@ shader_parameter/saturation = 1.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cloud_c"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud_c"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gm2mb"]
 noise = SubResource("FastNoiseLite_cloud_c")
 seamless = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cloud_d"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud_d"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jhs7r"]
 noise = SubResource("FastNoiseLite_cloud_d")
 seamless = true
 
 [sub_resource type="Gradient" id="Gradient_bhmdk"]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_n3mp7"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_28f34"]
 gradient = SubResource("Gradient_bhmdk")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cloud_b"]
 shader = ExtResource("22_cloud_shader")
 shader_parameter/pixelation = Vector2(640, 360)
-shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_cloud_c")
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_gm2mb")
 shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
-shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_cloud_d")
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_jhs7r")
 shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
 shader_parameter/center_pos = Vector2(0.5, 0.5)
 shader_parameter/position_impact = 0.75
-shader_parameter/color_gardient = SubResource("GradientTexture2D_n3mp7")
+shader_parameter/color_gardient = SubResource("GradientTexture2D_28f34")
 shader_parameter/clear_radius = 0.42999999038864
 shader_parameter/fade_edge = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v6uj"]
+atlas = ExtResource("24_cuhxg")
+region = Rect2(0, 0, 46, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqnht"]
+atlas = ExtResource("24_cuhxg")
+region = Rect2(46, 0, 46, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srvxn"]
+atlas = ExtResource("24_cuhxg")
+region = Rect2(92, 0, 46, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6wxy"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_3v6uj")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_rqnht")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_srvxn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Gameplay" type="Node2D" unique_id=396620555]
 script = ExtResource("12_gamepad")
@@ -248,3 +279,9 @@ offset_right = 304.0
 offset_bottom = 94.00001
 scale = Vector2(2.2499993, 2.2499993)
 texture = ExtResource("20_mesn4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1641140016]
+position = Vector2(204, 177)
+sprite_frames = SubResource("SpriteFrames_f6wxy")
+frame_progress = 0.416758
+script = ExtResource("25_vrqbj")

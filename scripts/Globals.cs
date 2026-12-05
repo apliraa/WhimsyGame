@@ -15,5 +15,10 @@ public partial class Globals : Node
 		{
 			GetTree().Quit();
 		}
+		
+		if (Input.IsActionJustPressed("restart"))
+		{
+			GetTree().ChangeSceneToFile("res://scenes/MenuUI.tscn");
+		}
 	}
 }
