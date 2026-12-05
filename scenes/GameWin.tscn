@@ -1,10 +1,127 @@
 [gd_scene format=3 uid="uid://cfce3tgmq7qpe"]
 
+[ext_resource type="Script" uid="uid://b31lw38stketl" path="res://scripts/game_win.gd" id="1_a42ai"]
 [ext_resource type="Texture2D" uid="uid://br2f6h50ra5ys" path="res://assets/sprites/Backgrounds/FlashBack-BackGround.png" id="1_nrjcq"]
+[ext_resource type="Texture2D" uid="uid://dhlxq4nm5ncbc" path="res://assets/sprites/Backgrounds/andando.png" id="2_h4nq2"]
+[ext_resource type="Texture2D" uid="uid://c0yyjnwl80ig5" path="res://assets/sprites/Backgrounds/Levantando.png" id="3_a42ai"]
+[ext_resource type="Shader" uid="uid://bm3u1nfb4wwfw" path="res://shaders/cloudShader.gdshader" id="4_6ib7e"]
+[ext_resource type="Texture2D" uid="uid://dgfrgc64cimme" path="res://assets/sprites/Menu/ThanksForPlaying.png" id="5_evygd"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mnuyr"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud_c"]
+noise = SubResource("FastNoiseLite_mnuyr")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ie335"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud_d"]
+noise = SubResource("FastNoiseLite_ie335")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_ywjj3"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n3mp7"]
+gradient = SubResource("Gradient_ywjj3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3bcp2"]
+shader = ExtResource("4_6ib7e")
+shader_parameter/pixelation = Vector2(640, 360)
+shader_parameter/cloud_noise1 = SubResource("NoiseTexture2D_cloud_c")
+shader_parameter/scroll_speed1 = Vector2(0.02, 0.007)
+shader_parameter/cloud_noise2 = SubResource("NoiseTexture2D_cloud_d")
+shader_parameter/scroll_speed2 = Vector2(-0.015, -0.004)
+shader_parameter/center_pos = Vector2(0.5, 0.5)
+shader_parameter/position_impact = 0.75
+shader_parameter/color_gardient = SubResource("GradientTexture2D_n3mp7")
+shader_parameter/clear_radius = 0.42999999038864
+shader_parameter/fade_edge = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhs7o"]
+atlas = ExtResource("2_h4nq2")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8glh1"]
+atlas = ExtResource("2_h4nq2")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yv0q8"]
+atlas = ExtResource("3_a42ai")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1p20"]
+atlas = ExtResource("3_a42ai")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uu2o"]
+atlas = ExtResource("3_a42ai")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlhpc"]
+atlas = ExtResource("3_a42ai")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6wxy"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_xhs7o")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_8glh1")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_yv0q8")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_y1p20")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_8uu2o")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_qlhpc")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="GameWin" type="Node2D" unique_id=813301029]
+script = ExtResource("1_a42ai")
+
+[node name="Shader" type="CanvasLayer" parent="." unique_id=584724184]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="Shader" unique_id=1792008275]
+z_index = 50
+texture_filter = 1
+material = SubResource("ShaderMaterial_3bcp2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1042840666]
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_nrjcq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1145359622]
+position = Vector2(301, 226)
+sprite_frames = SubResource("SpriteFrames_f6wxy")
+
+[node name="Thanks" type="TextureRect" parent="." unique_id=519837914]
+visible = false
+offset_left = 358.0
+offset_top = 158.0
+offset_right = 492.0
+offset_bottom = 216.0
+texture = ExtResource("5_evygd")

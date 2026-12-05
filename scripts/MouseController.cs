@@ -84,7 +84,13 @@ public partial class MouseController : Node
 		{
 			controlledLeaf.MoveWithMouse(mousePosition - mouseOffset);
 		}
-
+		 
+		if (Input.IsActionPressed("rotate_right"))
+		{
+			controlledLeaf.RotateWithMouseRight(delta);
+	}
+		
+	
 		if (rightPressed)
 		{
 			controlledLeaf.RotateWithMouse(delta);
